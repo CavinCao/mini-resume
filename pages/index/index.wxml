@@ -1,0 +1,122 @@
+<!--index.wxml-->
+<view class="resume-container">
+  <!-- Custom Navigation Bar -->
+  <view class="custom-nav" style="height:{{navBarHeight}}px;">
+    <view class="nav-title" style="margin-top:{{menuButtonTop}}px; height:{{menuButtonHeight}}px; line-height:{{menuButtonHeight}}px;">简历</view>
+  </view>
+
+  <!-- Background Decorations -->
+  <view class="bg-shape shape-1"></view>
+  <view class="bg-shape shape-2"></view>
+
+  <!-- Content Wrapper -->
+  <scroll-view scroll-y class="content-scroll" style="padding-top: {{navBarHeight}}px;">
+    
+    <!-- Profile Header -->
+    <view class="glass-card profile-header fade-in-up">
+      <view class="breathing-border"></view>
+      <view class="avatar-wrapper">
+        <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+      </view>
+      <view class="profile-info">
+        <text class="name">{{userInfo.name}}</text>
+        <text class="title">{{userInfo.title}}</text>
+        <view class="location-row">
+          <view class="icon-loc"></view>
+          <text class="location">{{userInfo.location}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Contact Section -->
+    <view class="glass-card section fade-in-up delay-1">
+      <view class="breathing-border"></view>
+      <view class="section-title">联系方式</view>
+      <view class="contact-grid">
+        <view class="contact-item" bindtap="copyInfo" data-text="{{userInfo.email}}">
+          <text class="label">邮箱</text>
+          <text class="value">{{userInfo.email}}</text>
+        </view>
+        <view class="contact-item" bindtap="callPhone">
+          <text class="label">电话</text>
+          <text class="value">{{userInfo.phone}}</text>
+        </view>
+        <view class="contact-item" bindtap="showWechatQR">
+          <text class="label">微信</text>
+          <text class="value">{{userInfo.wechat}}</text>
+        </view>
+        <view class="contact-item" bindtap="copyInfo" data-text="{{userInfo.website}}">
+          <text class="label">个人网站</text>
+          <text class="value">{{userInfo.website}}</text>
+        </view>
+        <view class="contact-item" bindtap="copyInfo" data-text="{{userInfo.github}}">
+          <text class="label">GitHub</text>
+          <text class="value">{{userInfo.github}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- About Section -->
+    <view class="glass-card section fade-in-up delay-2">
+      <view class="breathing-border"></view>
+      <view class="section-title">个人介绍</view>
+      <text class="section-text">{{about}}</text>
+    </view>
+
+    <!-- Experience Section -->
+    <view class="glass-card section fade-in-up delay-3">
+      <view class="breathing-border"></view>
+      <view class="section-title">工作经历</view>
+      <block wx:for="{{experience}}" wx:key="id">
+        <view class="timeline-item">
+          <view class="timeline-dot"></view>
+          <view class="timeline-content">
+            <view class="job-header">
+              <text class="company">{{item.company}}</text>
+              <text class="period">{{item.period}}</text>
+            </view>
+            <text class="role">{{item.role}}</text>
+            <text class="desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <!-- Skills Section -->
+    <view class="glass-card section fade-in-up delay-4">
+      <view class="breathing-border"></view>
+      <view class="section-title">技能与工具</view>
+      <view class="skills-container">
+        <block wx:for="{{skills}}" wx:key="*this">
+          <view class="skill-tag">{{item}}</view>
+        </block>
+      </view>
+    </view>
+
+    <!-- Education Section -->
+    <view class="glass-card section fade-in-up delay-5">
+      <view class="breathing-border"></view>
+      <view class="section-title">教育背景</view>
+      <block wx:for="{{education}}" wx:key="id">
+        <view class="edu-item">
+          <view class="school">{{item.school}}</view>
+          <view class="degree">{{item.degree}}</view>
+          <view class="edu-period">{{item.period}}</view>
+        </view>
+      </block>
+    </view>
+    
+    <view class="footer">
+      <text>© 2026 {{userInfo.name}}</text>
+    </view>
+
+  </scroll-view>
+
+  <!-- QR Code Modal -->
+  <view class="qr-modal {{showQR ? 'show' : ''}}" bindtap="hideWechatQR">
+    <view class="qr-content" catchtap="return">
+      <image class="qr-image" src="/images/wechat.jpg" mode="widthFix" show-menu-by-longpress></image>
+      <text class="qr-tip">长按识别或保存</text>
+    </view>
+  </view>
+</view>

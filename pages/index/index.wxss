@@ -1,0 +1,431 @@
+/** index.wxss */
+page {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Segoe UI, Arial, Roboto, 'PingFang SC', 'miui', 'Hiragino Sans GB', 'Microsoft Yahei', sans-serif;
+  color: #1e293b;
+  background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+  background-attachment: fixed;
+}
+
+.resume-container {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: block;
+  padding: 0;
+}
+
+/* Custom Navigation Bar */
+.custom-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  text-align: center;
+  color: #0f172a;
+  /* background: transparent; */ /* Let background shine through */
+}
+
+.nav-title {
+  font-weight: 600;
+  font-size: 32rpx;
+  /* Use fixed positioning based on menu button logic in JS */
+}
+
+/* Background Shapes for Glass Effect Depth */
+.bg-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: 0;
+}
+
+.shape-1 {
+  width: 300px;
+  height: 300px;
+  background: #a960ee;
+  top: -50px;
+  left: -50px;
+  opacity: 0.4;
+}
+
+.shape-2 {
+  width: 250px;
+  height: 250px;
+  background: #ffcb57;
+  bottom: 10%;
+  right: -50px;
+  opacity: 0.3;
+}
+
+.content-scroll {
+  height: 100vh;
+  box-sizing: border-box;
+  padding: 40rpx 30rpx;
+  position: relative;
+  z-index: 1;
+}
+
+/* Glass Card Style */
+.glass-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  /* border: 1px solid rgba(255, 255, 255, 0.5); Removed static border */
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+  border-radius: 24rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+}
+
+/* Breathing Border Element */
+.breathing-border {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 24rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.5); /* Base border */
+  pointer-events: none;
+  animation: borderBreathe 3s ease-in-out infinite;
+  z-index: 2; /* Ensure it's on top */
+}
+
+@keyframes borderBreathe {
+  0%, 100% {
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: inset 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+  50% {
+    border-color: rgba(255, 255, 255, 1);
+    box-shadow: inset 0 0 12px rgba(59, 130, 246, 0.2); /* Subtle blue tint glow */
+  }
+}
+
+/* Profile Header */
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 60rpx 40rpx;
+}
+
+/* Avatar Wrapper for Animation */
+.avatar-wrapper {
+  position: relative;
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 50%;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  animation: avatarPulse 3s ease-in-out infinite;
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.8);
+  box-sizing: border-box; /* Ensure border is included */
+}
+
+@keyframes avatarPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 20px 6px rgba(255, 255, 255, 0.7);
+  }
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.name {
+  display: block;
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 10rpx;
+  line-height: 1.2;
+}
+
+.title {
+  display: block;
+  font-size: 32rpx;
+  color: #3b82f6;
+  font-weight: 500;
+  margin-bottom: 20rpx;
+  line-height: 1.4;
+}
+
+.location-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.7;
+}
+
+.location {
+  font-size: 26rpx;
+  color: #475569;
+}
+
+/* Contact Grid */
+.contact-grid {
+  display: flex;
+  flex-direction: column; /* Stack items vertically */
+  gap: 20rpx;
+}
+
+.contact-item {
+  display: flex;
+  flex-direction: row; /* Horizontal layout for label and value */
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 30rpx;
+  margin-bottom: 0;
+  border-radius: 16rpx;
+  background: rgba(255, 255, 255, 0.4);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.contact-item:active {
+  transform: scale(0.99);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.contact-item .label {
+  font-size: 26rpx;
+  color: #64748b;
+  margin-bottom: 0;
+  text-transform: none; /* Removed uppercase */
+  font-weight: 500;
+}
+
+.contact-item .value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #0f172a;
+  text-align: right;
+}
+
+/* Sections */
+.section-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 30rpx;
+  position: relative;
+  display: inline-block; /* Width fits content */
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -8rpx;
+  width: 100%; /* Matches text width */
+  height: 6rpx;
+  background: #3b82f6;
+  border-radius: 4rpx;
+}
+
+.section-text {
+  font-size: 30rpx;
+  line-height: 1.7;
+  color: #334155;
+  white-space: pre-wrap; /* Allow newlines */
+  display: block; /* Ensure block formatting */
+}
+
+/* Experience Timeline */
+.timeline-item {
+  position: relative;
+  padding-left: 40rpx;
+  padding-bottom: 40rpx;
+  border-left: 4rpx solid rgba(59, 130, 246, 0.3);
+}
+
+.timeline-item:last-child {
+  border-left: 4rpx solid transparent;
+  padding-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -12rpx; /* Line center 2rpx - Dot center 14rpx */
+  top: 8rpx;
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background: #3b82f6;
+  border: 4rpx solid #fff;
+  box-shadow: 0 0 0 4rpx rgba(59, 130, 246, 0.2);
+}
+
+.job-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8rpx;
+}
+
+.company {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.period {
+  font-size: 24rpx;
+  color: #64748b;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+}
+
+.role {
+  display: block;
+  font-size: 28rpx;
+  color: #3b82f6;
+  margin-bottom: 12rpx;
+  font-weight: 500;
+}
+
+.desc {
+  font-size: 28rpx;
+  color: #475569;
+  line-height: 1.6;
+}
+
+/* Skills */
+.skills-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.skill-tag {
+  background: rgba(59, 130, 246, 0.1);
+  color: #2563eb;
+  padding: 12rpx 24rpx;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+/* Education */
+.edu-item {
+  margin-bottom: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.edu-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.school {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.degree {
+  font-size: 28rpx;
+  color: #475569;
+  margin: 6rpx 0;
+  padding-bottom: 30rpx; /* Added spacing to prevent overlap with footer */
+}
+
+.edu-period {
+  font-size: 24rpx;
+  color: #94a3b8;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 40rpx 0;
+  color: rgba(255,255,255,0.8);
+  font-size: 24rpx;
+}
+
+/* QR Modal */
+.qr-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.7);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.qr-modal.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.qr-content {
+  background: #fff;
+  padding: 40rpx;
+  border-radius: 24rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: scale(0.9);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.qr-modal.show .qr-content {
+  transform: scale(1);
+}
+
+.qr-image {
+  width: 400rpx;
+  height: 400rpx; /* Set height to maintain aspect ratio */
+  display: block;
+}
+
+.qr-tip {
+  margin-top: 20rpx;
+  font-size: 28rpx;
+  color: #64748b;
+}
+
+/* Animations */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
